@@ -1,0 +1,29 @@
+/* Rubrique « Carte réseau » (module isolé, dossier carte/). Tout est limité à #view-carte pour ne pas modifier le reste de l'application. */
+#view-carte {
+  --ink: var(--text); --ink-2: #4a586b; --ink-3: #75828f; --line-strong: #cbd3dc; --primary-ink: #fff; --primary-soft: #e8f0fa;
+  --green: #1b7a45; --green-soft: #e6f4ec; --orange: #a85a10; --orange-soft: #fff1de; --red: #b3261e; --red-soft: #fdecea; --grey-soft: #eef1f4;
+}
+#view-carte .page-head { display: none; }   /* le titre est déjà affiché dans l'en-tête de l'application */
+#view-carte > .stack { max-width: 1100px; }
+#view-carte .stack { display: flex; flex-direction: column; gap: 12px; } #view-carte .stack > * { min-width: 0; }
+#view-carte .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+#view-carte .small { font-size: .85rem; } #view-carte .faint { color: var(--ink-3); } #view-carte ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+#view-carte .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 13px; }
+#view-carte .field > span { font-size: .8rem; color: var(--ink-2); font-weight: 600; }
+#view-carte .inp, #view-carte select.inp { min-height: 38px; padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; width: auto; min-width: 150px; max-width: 100%; }
+#view-carte input[type="checkbox"] { width: auto; min-width: 0; min-height: 0; padding: 0; margin: 0; }
+#view-carte .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line-strong); background: #fff; color: var(--text); font-weight: 600; cursor: pointer; text-decoration: none; }
+#view-carte .btn:hover { background: var(--grey-soft); }
+#view-carte .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; } #view-carte .btn.primary:hover { background: var(--primary-dark); }
+#view-carte .btn.small { min-height: 30px; padding: 3px 10px; font-size: .85rem; } #view-carte .btn:disabled { opacity: .5; cursor: not-allowed; }
+#view-carte .notice { display: flex; gap: 10px; padding: 11px 14px; border-radius: 8px; background: var(--primary-soft); color: #173f73; font-size: .9rem; border: 0; }
+#view-carte .notice.orange { background: var(--orange-soft); color: #6f3a07; } #view-carte .notice.red { background: var(--red-soft); color: #7d1a14; } #view-carte .notice.green { background: var(--green-soft); color: #11522e; }
+#view-carte .notice svg { flex: none; margin-top: 2px; }
+#view-carte .nm-stage { position: relative; line-height: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+#view-carte .nm-stage img { width: 100%; display: block; } #view-carte .nm-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#view-carte .nm-dot { position: absolute; width: 22px; height: 22px; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid transparent; background: transparent; padding: 0; cursor: pointer; }
+#view-carte .nm-dot:hover, #view-carte .nm-dot:focus-visible { border-color: #fff; background: rgba(37, 99, 235, .35); outline: 2px solid #2563eb; }
+/* messages brefs (hors de #view-carte : ajoutés à <body>) */
+.cmc-toasts { position: fixed; right: 16px; bottom: 16px; z-index: 200; display: flex; flex-direction: column; gap: 8px; max-width: calc(100vw - 32px); }
+.cmc-toast { background: #0f172a; color: #fff; padding: 10px 14px; border-radius: 8px; font-size: .9rem; box-shadow: 0 6px 18px rgba(0,0,0,.2); display: flex; gap: 8px; align-items: center; }
+.cmc-toast.green { background: #14613a; } .cmc-toast.red { background: #96201a; }

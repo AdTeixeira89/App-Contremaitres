@@ -13,6 +13,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="carte/carte.css" />
 </head>
 <body>
   <div class="login-overlay" id="loginScreen">
@@ -81,6 +82,7 @@
           <button class="nav-item" data-view="rendement-history">Historique</button>
           <button class="nav-item" data-view="rendement-stats">Statistiques</button>
         </div>
+        <button class="nav-item" data-view="carte">Carte réseau</button>
         <button class="nav-item" data-view="settings">Réglages</button>
       </nav>
 
@@ -344,6 +346,8 @@ Postes travaillés :
           <div id="rendementCdtChart" class="line-chart" style="margin-top:16px" hidden></div>
         </article>
       </section>
+
+      <section id="view-carte" class="view carte-host"></section>
 
       <section id="view-settings" class="view">
         <div class="settings-grid">
