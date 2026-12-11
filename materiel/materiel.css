@@ -127,3 +127,47 @@
 :is(#view-materiel, .mt-scope) .mt-body > .badge { align-self: flex-start; }
 /* le fond des fenêtres est lui-même .mt-scope : la règle générale « descendant de .mt-scope » ne l'atteint pas, d'où ce bloc */
 .overlay.mt-scope { position: fixed; inset: 0; background: rgba(23, 38, 60, .45); z-index: 100; display: flex; align-items: flex-start; justify-content: center; padding: 5vh 12px; overflow-y: auto; }
+
+/* ==========================================================================
+   Thème « Nuit réseau » pour la rubrique Matériel — apparence uniquement.
+   On redéfinit les variables de la rubrique (et de ses fenêtres) puis on corrige les couleurs écrites en dur.
+   ========================================================================== */
+:is(#view-materiel, .mt-scope) {
+  --ink: #fff; --ink-2: #b4c2d8; --ink-3: #8fa0ba; --line: rgba(255,255,255,.12); --line-strong: rgba(255,255,255,.22);
+  --card: #16233a; --grey-soft: #1d2d49; --primary: #2563eb; --primary-ink: #fff; --primary-soft: rgba(37,99,235,.2);
+  --green: #6ee7b7; --green-soft: rgba(52,211,153,.16); --orange: #fcd34d; --orange-soft: rgba(245,158,11,.16);
+  --red: #fca5a5; --red-soft: rgba(248,113,113,.16); --accent: #8b7cf6; --shadow: none;
+  color: #fff;
+}
+:is(#view-materiel, .mt-scope) .card, :is(#view-materiel, .mt-scope) .modal { background: var(--card); color: #fff; border-color: var(--line); }
+:is(#view-materiel, .mt-scope) .modal { box-shadow: 0 12px 40px rgba(0,0,0,.5); }
+:is(#view-materiel, .mt-scope) .filters, :is(#view-materiel, .mt-scope) .t th { background: #12203a; }
+:is(#view-materiel, .mt-scope) .t tr.click:hover td { background: #1d2d49; }
+:is(#view-materiel, .mt-scope) .inp, :is(#view-materiel, .mt-scope) select.inp, :is(#view-materiel, .mt-scope) textarea.inp { background: #0b1220; color: #fff; border-color: var(--line-strong); }
+:is(#view-materiel, .mt-scope) .inp::placeholder { color: #8fa0ba; }
+:is(#view-materiel, .mt-scope) .btn { background: #1d2d49; color: #fff; border-color: var(--line-strong); }
+:is(#view-materiel, .mt-scope) .btn:hover { background: #26395b; }
+:is(#view-materiel, .mt-scope) .btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+:is(#view-materiel, .mt-scope) .btn.primary:hover { background: #1d4fd0; }
+:is(#view-materiel, .mt-scope) .btn.ghost { background: transparent; border-color: transparent; }
+:is(#view-materiel, .mt-scope) .btn.danger { color: #fca5a5; border-color: rgba(248,113,113,.4); background: transparent; }
+:is(#view-materiel, .mt-scope) .badge.type { background: transparent; color: #fff; }
+:is(#view-materiel, .mt-scope) .badge.blue { color: #93b4ff; }
+/* catégorie sélectionnée en violet, texte blanc */
+:is(#view-materiel, .mt-scope) .mt-chip { background: #16233a; border: 1px solid var(--line); color: #cbd5e1; }
+:is(#view-materiel, .mt-scope) .mt-chip:hover { background: #1d2d49; }
+:is(#view-materiel, .mt-scope) .mt-chip.on { background: #8b7cf6; border-color: #8b7cf6; color: #fff; }
+/* cartes d'articles : photo bien visible, prix en bleu vif et gros */
+:is(#view-materiel, .mt-scope) .mt-card { background: #16233a; border-color: var(--line); }
+:is(#view-materiel, .mt-scope) .mt-card h3 { color: #fff; font-weight: 800; }
+:is(#view-materiel, .mt-scope) .mt-photo { background: #fff; border-color: var(--line); }
+:is(#view-materiel, .mt-scope) .mt-photo.none { background: #1d2d49; color: #8fa0ba; }
+:is(#view-materiel, .mt-scope) .mt-price { color: #4f8bff; font-size: 1.35rem; font-weight: 800; }
+:is(#view-materiel, .mt-scope) .mt-total strong { color: #4f8bff; }
+:is(#view-materiel, .mt-scope) .mt-stat { background: #0b1220; }
+/* boutons : « Commander » en bleu électrique, « Copier la référence » à bordure violette */
+:is(#view-materiel, .mt-scope) .mt-actions .btn { min-height: 40px; }
+:is(#view-materiel, .mt-scope) .mt-actions a.btn, :is(#view-materiel, .mt-scope) .mt-actions .btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 700; }
+:is(#view-materiel, .mt-scope) .mt-actions .btn:not(.primary):not(.ghost):not(.danger):not(.icon):not(a) { border-color: #8b7cf6; background: transparent; }
+.overlay.mt-scope { background: rgba(3, 8, 18, .7); }
+:is(#view-materiel, .mt-scope) .notice { color: #dbe6ff; }

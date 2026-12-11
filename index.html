@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=18" />
   <link rel="stylesheet" href="carte/carte.css?v=16" />
   <link rel="stylesheet" href="materiel/materiel.css?v=16" />
 </head>
@@ -60,41 +60,40 @@
 
   <div class="app-shell" style="display:none">
     <aside class="sidebar">
-      <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Fermer le menu">✕</button>
+      <!-- En-tête : logo, titre, bouton fermer discret -->
       <div class="brand">
         <div class="brand-mark">CM</div>
-        <div>
-          <strong>App CM</strong>
-        </div>
+        <strong>App CM</strong>
+        <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Fermer le menu">✕</button>
       </div>
 
       <nav id="nav">
-        <button class="nav-item nav-item-dashboard active" data-view="dashboard">Tableau de bord<span class="nav-badge">Rejets + Rendement</span></button>
+        <button class="nav-item nav-item-dashboard active" data-view="dashboard"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Tableau de bord</span><span class="nav-badge"><b class="b-rejets">Rejets</b> + <b class="b-rendement">Rendement</b></span></button>
         <div class="nav-group rejets">
-          <div class="nav-section">Rejets</div>
-          <button class="nav-item" data-view="new">Nouveau message</button>
-          <button class="nav-item" data-view="requests">Alertes</button>
-          <button class="nav-item" data-view="history">Historique</button>
-          <button class="nav-item" data-view="stats">Statistiques</button>
+          <div class="nav-section"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg><span>Rejets</span></div>
+          <button class="nav-item" data-view="new"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.3A8 8 0 1 1 21 12z"/></svg><span>Nouveau message</span></button>
+          <button class="nav-item" data-view="requests"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 1 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg><span>Alertes</span></button>
+          <button class="nav-item" data-view="history"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Historique</span></button>
+          <button class="nav-item" data-view="stats"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Statistiques</span></button>
         </div>
         <div class="nav-group rendement">
-          <div class="nav-section">Rendement</div>
-          <button class="nav-item" data-view="rendement-new">Nouveau message</button>
-          <button class="nav-item" data-view="rendement-list">Alertes</button>
-          <button class="nav-item" data-view="rendement-history">Historique</button>
-          <button class="nav-item" data-view="rendement-stats">Statistiques</button>
+          <div class="nav-section"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Rendement</span></div>
+          <button class="nav-item" data-view="rendement-new"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.3A8 8 0 1 1 21 12z"/></svg><span>Nouveau message</span></button>
+          <button class="nav-item" data-view="rendement-list"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 1 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg><span>Alertes</span></button>
+          <button class="nav-item" data-view="rendement-history"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Historique</span></button>
+          <button class="nav-item" data-view="rendement-stats"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Statistiques</span></button>
         </div>
         <div class="nav-group outils">
-          <div class="nav-section">Outils</div>
-          <button class="nav-item" data-view="carte">Carte réseau</button>
-          <button class="nav-item" data-view="materiel">Matériel</button>
+          <div class="nav-section"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Outils</span></div>
+          <button class="nav-item" data-view="carte"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Carte réseau</span></button>
+          <button class="nav-item" data-view="materiel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span>Matériel</span></button>
         </div>
-        <button class="nav-item" data-view="settings">Réglages</button>
       </nav>
 
       <div class="sidebar-footer">
+        <button class="nav-item nav-item-settings" data-view="settings"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Réglages</span></button>
         <div class="user-chip">
-          <div class="avatar">👤</div>
+          <div class="avatar" id="userAvatar">?</div>
           <div>
             <strong id="userBarName">—</strong>
             <span id="userBarRole">—</span>
@@ -116,7 +115,13 @@
 
       <section id="view-dashboard" class="view active">
         <div class="toolbar">
-          <select id="dashboardPeriod">
+          <div class="period-chips">
+            <button type="button" class="cdt-chip" data-period="today">Aujourd’hui</button>
+            <button type="button" class="cdt-chip" data-period="week">Cette semaine</button>
+            <button type="button" class="cdt-chip" data-period="month">Ce mois</button>
+            <button type="button" class="cdt-chip active" data-period="all">Toutes les périodes</button>
+          </div>
+          <select id="dashboardPeriod" hidden>
             <option value="all">Toutes les périodes</option>
             <option value="today">Aujourd’hui</option>
             <option value="week">Cette semaine</option>
@@ -131,11 +136,16 @@
           <article class="stat-card success"><span>Traitées</span><strong id="statDone">0</strong></article>
         </div>
 
-        <article class="panel">
+        <div class="tool-shortcuts">
+          <button type="button" class="tool-card" data-go="carte"><strong>🗺️ Carte réseau</strong><span>Réseau Enedis autour d'un point</span></button>
+          <button type="button" class="tool-card" data-go="materiel"><strong>📦 Matériel</strong><span>Fiches, commandes et historique</span></button>
+        </div>
+
+        <article class="panel panel-rendement">
           <div class="panel-header wrap">
             <div>
               <h2>Rendement</h2>
-              <p>Semaine <strong id="boardWeekNumber">—</strong> · les panneaux se réinitialisent chaque lundi à 00h00</p>
+              <p>Semaine <strong id="boardWeekNumber">—</strong> · Réinitialisation lundi 00h00</p>
             </div>
             <button class="link-button" data-go="rendement-list">Voir tout</button>
           </div>
@@ -452,6 +462,6 @@ Postes travaillés :
   </dialog>
 
   <div id="toast" class="toast"></div>
-  <script type="module" src="app.js?v=16"></script>
+  <script type="module" src="app.js?v=18"></script>
 </body>
 </html>
