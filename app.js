@@ -134,6 +134,7 @@ onAuthReady((user) => {
     rendementSettingsLoaded = false;
     loginScreen.style.display = "flex";
     appShell.style.display = "none";
+    syncNuit();
     document.getElementById("loginForm").reset();
     document.getElementById("bootstrapForm").reset();
     document.getElementById("resetForm").reset();
@@ -147,7 +148,9 @@ onAuthReady((user) => {
   }
   loginScreen.style.display = "none";
   appShell.style.display = "";
+  syncNuit();
   document.getElementById("userBarName").textContent = user.name;
+  document.getElementById("userAvatar").textContent = (user.name || "?").trim().charAt(0).toUpperCase();   // initiale dans l'avatar
   document.getElementById("userBarRole").textContent = user.role === "admin" ? "Administrateur" : "Contremaître";
   document.querySelectorAll(".admin-only").forEach(el => el.classList.toggle("hidden", user.role !== "admin"));
   document.querySelectorAll(".super-admin-only").forEach(el => el.classList.toggle("hidden", user.email !== "adam.teixeira89@gmail.com"));
@@ -262,12 +265,26 @@ document.addEventListener("click",e=>{ if(!e.target.closest(".sidebar")) documen
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") document.querySelector(".sidebar").classList.remove("open"); });
 document.querySelectorAll("#view-settings .panel-header").forEach(h=>h.addEventListener("click",()=>h.closest(".panel").classList.toggle("collapsed")));
 
+// Thème « Nuit réseau » : fond sombre sur le tableau de bord et Matériel uniquement (apparence seulement).
+function syncNuit(){
+  const v=document.querySelector(".view.active");
+  const sombre=!!v && (v.id==="view-dashboard"||v.id==="view-materiel") && appShell.style.display!=="none";
+  document.body.classList.toggle("nuit",sombre);
+}
+// Filtre de période en pastilles : pilote le même menu déroulant qu'avant (conservé, masqué).
+document.querySelectorAll("[data-period]").forEach(b=>b.addEventListener("click",()=>{
+  const sel=document.getElementById("dashboardPeriod");
+  sel.value=b.dataset.period; sel.dispatchEvent(new Event("change",{bubbles:true}));
+  document.querySelectorAll("[data-period]").forEach(x=>x.classList.toggle("active",x===b));
+}));
+
 function switchView(name){
   document.querySelector(".sidebar").classList.remove("open");   // d'abord : le menu doit toujours se refermer, même si la suite échoue
   const view=document.getElementById(`view-${name}`);
   if(!view || !titles[name]){ console.error("Rubrique inconnue :",name); return; }
   document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
   view.classList.add("active");
+  syncNuit();
   document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
   document.getElementById("pageTitle").textContent=titles[name][0];
   document.getElementById("pageSubtitle").textContent=titles[name][1];

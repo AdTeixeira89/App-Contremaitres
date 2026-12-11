@@ -130,3 +130,96 @@ input:focus,select:focus,textarea:focus{
 .tool-card strong{font-size:16px}.tool-card span{font-size:12px;color:var(--muted)}
 .tool-card:hover{background:rgba(167,139,250,.1)}
 @media(max-width:620px){.tool-shortcuts{gap:8px}.tool-card{padding:10px}.tool-card strong{font-size:14px}}
+
+/* ==========================================================================
+   Thème « Nuit réseau » — apparence uniquement (menu, tableau de bord, Matériel).
+   Palette : fond #0B1220 · cartes #16233A · bleu #2563EB · violet #8B7CF6
+             orange #F59E0B · vert menthe #34D399 · texte blanc / gris clair #9FB0C8
+   ========================================================================== */
+:root{--nuit:#0B1220;--ardoise:#16233A;--ardoise-2:#1d2d49;--filet:rgba(255,255,255,.12);--gris-clair:#9fb0c8;--bleu:#2563eb;--violet:#8b7cf6;--orange:#f59e0b;--menthe:#34d399}
+
+/* --- Menu latéral --- */
+.sidebar{background:var(--nuit);padding:14px 12px 12px;gap:0}
+.brand{position:relative;padding:0 4px 12px;gap:10px}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--bleu);color:#fff;font-size:15px}
+.brand strong{font-size:17px;color:#fff}
+.sidebar-close{position:absolute;right:0;top:2px;width:30px;height:30px;border-radius:9px;font-size:14px;background:transparent;color:var(--gris-clair);border:1px solid var(--filet)}
+#nav{gap:8px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;color:#cbd5e1;font-size:14px;min-height:34px}
+.nav-item .ico,.nav-section .ico{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav-group{gap:2px;padding:6px;background:rgba(22,35,58,.55);border-width:1px}
+.nav-section{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.08em;padding:3px 6px 4px}
+.nav-group.rejets{border-color:var(--orange)}.nav-group.rejets .nav-section{color:var(--orange)}
+.nav-group.rendement{border-color:var(--menthe)}.nav-group.rendement .nav-section{color:var(--menthe)}
+.nav-group.outils{border-color:var(--violet)}.nav-group.outils .nav-section{color:var(--violet)}
+.nav-item:hover{background:rgba(255,255,255,.07);color:#fff}
+/* entrée active : couleur pleine de sa section, texte blanc */
+.nav-group.rejets .nav-item.active{background:var(--orange);color:#fff}
+.nav-group.rendement .nav-item.active{background:var(--menthe);color:#06281c;font-weight:700}
+.nav-group.outils .nav-item.active{background:var(--violet);color:#fff}
+.nav-group.rejets .nav-item:hover:not(.active){background:rgba(245,158,11,.16)}
+.nav-group.rendement .nav-item:hover:not(.active){background:rgba(52,211,153,.14)}
+.nav-group.outils .nav-item:hover:not(.active){background:rgba(139,124,246,.2)}
+.nav-item-dashboard{background:var(--ardoise);border:1px solid var(--filet);flex-wrap:wrap;color:#fff;font-weight:600}
+.nav-item-dashboard:hover,.nav-item-dashboard.active{background:var(--ardoise-2);border-color:var(--bleu)}
+.nav-item-dashboard .nav-badge{flex-basis:100%;margin-left:27px;background:transparent;padding:0;font-size:9.5px;letter-spacing:.05em;color:var(--gris-clair)}
+.nav-badge b{font-weight:800}.b-rejets{color:var(--orange)}.b-rendement{color:var(--menthe)}
+.sidebar-footer{margin-top:auto;padding-top:10px}
+.nav-item-settings{border-top:1px solid var(--filet);border-radius:0 0 10px 10px;margin-bottom:8px;padding-top:10px}
+.nav-item-settings.active{background:var(--ardoise-2);color:#fff;border-radius:10px}
+.user-chip{background:var(--ardoise);border:1px solid var(--filet);padding:8px 10px}
+.avatar{width:34px;height:34px;background:var(--violet);color:#fff;font-weight:800}
+.user-chip strong{color:#fff;text-transform:uppercase;font-size:13px}.user-chip span{color:var(--gris-clair)}
+.sidebar .full-width{margin-top:6px;padding:8px 12px;background:transparent;border-color:var(--filet);color:var(--gris-clair)}
+
+/* --- Fond sombre (tableau de bord + Matériel), activé par la classe « nuit » du <body> --- */
+body.nuit{background:var(--nuit)}
+body.nuit .topbar h1{color:#fff}body.nuit .topbar p{color:var(--gris-clair)}
+body.nuit .icon-button{background:var(--ardoise);color:#fff;border:1px solid var(--filet)}
+body.nuit .topbar .primary{background:var(--bleu);color:#fff}
+
+/* --- Tableau de bord --- */
+#view-dashboard .toolbar{justify-content:flex-start}
+.period-chips{display:flex;gap:8px;flex-wrap:wrap}
+#view-dashboard .cdt-chip{background:var(--ardoise);border:1px solid var(--filet);color:#cbd5e1}
+#view-dashboard .cdt-chip:hover{background:var(--ardoise-2)}
+#view-dashboard .cdt-chip.active{background:var(--bleu);border-color:var(--bleu);color:#fff}
+#view-dashboard .stats-grid{grid-template-columns:repeat(4,1fr);gap:12px}
+#view-dashboard .stat-card{background:var(--ardoise);border:1px solid var(--filet);border-left-width:4px;box-shadow:none;padding:12px 14px}
+#view-dashboard .stat-card span{color:var(--gris-clair);font-size:13px}
+#view-dashboard .stat-card strong{font-size:34px;line-height:1.1;margin-top:4px}
+#view-dashboard .stat-card.danger{border-color:#f87171;order:-1}#view-dashboard .stat-card.danger strong{color:#fb923c}
+#view-dashboard .stat-card.warning{border-color:var(--orange)}#view-dashboard .stat-card.warning strong{color:var(--orange)}
+#view-dashboard .stat-card.violet{border-color:var(--violet)}#view-dashboard .stat-card.violet strong{color:var(--violet)}
+#view-dashboard .stat-card.success{border-color:var(--menthe)}#view-dashboard .stat-card.success strong{color:var(--menthe)}
+#view-dashboard .tool-card{background:var(--ardoise);border-color:var(--filet);border-left-color:var(--violet);color:#fff}
+#view-dashboard .tool-card span{color:var(--gris-clair)}#view-dashboard .tool-card:hover{background:var(--ardoise-2)}
+#view-dashboard .panel{background:var(--ardoise);border:1px solid var(--filet);box-shadow:none;color:#fff}
+#view-dashboard .panel-header h2{color:#fff}
+#view-dashboard .panel-rendement .panel-header h2{border-left:4px solid var(--menthe);padding-left:10px}
+#view-dashboard .panel-header p{color:var(--gris-clair)}#view-dashboard .panel-header strong{color:#fff}
+#view-dashboard .link-button{color:#7aa2ff}
+#view-dashboard .empty-state{color:var(--gris-clair)}
+/* cartes des personnes : 2 colonnes, nom au-dessus des jours */
+#view-dashboard .cdt-week-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#view-dashboard .cdt-week-chips.empty-state{display:block}
+#view-dashboard .cdt-week-chip{flex-direction:column-reverse;align-items:flex-start;background:var(--nuit);border:1px solid var(--filet);border-radius:12px;min-width:0;padding:10px 12px}
+#view-dashboard .cdt-week-name{color:#fff;font-weight:800;font-size:14px;text-align:left;text-decoration:none;margin:0}
+#view-dashboard .week-day span{color:var(--gris-clair)}#view-dashboard .week-day i{background:#3b4a66}
+#view-dashboard .week-day.good i{background:var(--menthe)}#view-dashboard .week-day.bad i{background:#f87171}
+#view-dashboard .week-days{gap:7px}#view-dashboard .week-day{width:16px}
+/* demandes récentes */
+#view-dashboard .recent-item{background:var(--nuit);border:1px solid var(--filet);border-left:4px solid var(--filet);color:#fff}
+#view-dashboard .recent-item:hover{background:var(--ardoise-2)}
+#view-dashboard .recent-item.rejet{border-left-color:var(--orange)}
+#view-dashboard .recent-item.rendement{border-left-color:var(--menthe)}
+#view-dashboard .recent-item-main strong{color:#fff;font-weight:800}
+#view-dashboard .recent-item-meta{color:var(--gris-clair)}
+#view-dashboard .badge.todo{background:rgba(248,113,113,.18);color:#fca5a5}
+#view-dashboard .badge.progress{background:rgba(245,158,11,.18);color:#fcd34d}
+#view-dashboard .badge.waiting{background:rgba(139,124,246,.22);color:#c4b5fd}
+#view-dashboard .badge.done{background:rgba(52,211,153,.18);color:#6ee7b7}
+#view-dashboard .badge.archived{background:rgba(148,163,184,.2);color:#cbd5e1}
+@media(max-width:980px){#view-dashboard .stats-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){#view-dashboard .stat-card strong{font-size:28px}.period-chips .cdt-chip{padding:7px 12px}}
+.nav-item-dashboard>span:not(.nav-badge){flex:1;text-align:left}
