@@ -12,9 +12,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="carte/carte.css" />
-  <link rel="stylesheet" href="materiel/materiel.css" />
+  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="carte/carte.css?v=16" />
+  <link rel="stylesheet" href="materiel/materiel.css?v=16" />
 </head>
 <body>
   <div class="login-overlay" id="loginScreen">
@@ -60,6 +60,7 @@
 
   <div class="app-shell" style="display:none">
     <aside class="sidebar">
+      <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Fermer le menu">✕</button>
       <div class="brand">
         <div class="brand-mark">CM</div>
         <div>
@@ -451,6 +452,6 @@ Postes travaillés :
   </dialog>
 
   <div id="toast" class="toast"></div>
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=16"></script>
 </body>
 </html>
