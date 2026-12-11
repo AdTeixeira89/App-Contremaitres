@@ -13,6 +13,7 @@ nav{display:grid;gap:14px}.nav-item{border:0;background:transparent;color:#cbd5e
 .nav-group{display:grid;gap:6px;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px}
 .nav-group.rejets{border-color:rgba(240,160,92,.35)}.nav-group.rejets .nav-section{color:#f0a05c}
 .nav-group.rendement{border-color:rgba(111,191,158,.35)}.nav-group.rendement .nav-section{color:#6fbf9e}
+.nav-group.outils{border-color:rgba(167,139,250,.4)}.nav-group.outils .nav-section{color:#a78bfa}.nav-group.outils .nav-item:hover,.nav-group.outils .nav-item.active{background:rgba(167,139,250,.2)}
 .nav-item-dashboard{background:linear-gradient(90deg,rgba(37,99,235,.2),transparent);border:1px solid rgba(37,99,235,.45);display:flex;align-items:center;justify-content:space-between;gap:10px}
 .nav-item-dashboard:hover,.nav-item-dashboard.active{background:linear-gradient(90deg,rgba(37,99,235,.32),rgba(37,99,235,.06))}
 .nav-badge{font-size:9.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;background:rgba(255,255,255,.1);color:#94a3b8;padding:3px 7px;border-radius:6px;white-space:nowrap}
