@@ -30,6 +30,8 @@ et base de données partagée (Firebase).
   notification n'est envoyée au contremaître que si le score total tombe sous le seuil
   configuré — le rendement est toujours enregistré, alerte ou non, pour le suivi dans
   le temps.
+- **Carte réseau** (module isolé dans `carte/`, copié de TerraPilot) : réseau Enedis (données ouvertes) autour de la position du téléphone, d'une adresse ou de coordonnées GPS, filtres Postes + HTA souterrain, Street View / Maps, fonction « Poche » (5 postes reliés en HTA souterrain continu), échelles jusqu'à 2000 m, téléchargement de la carte en PNG ou PDF. Lecture seule, aucun accès à la base de données ; positions indicatives, ne remplace pas la DT-DICT.
+- **Matériel** (module isolé dans `materiel/`, copié de TerraPilot) : fiches de pièces commandées régulièrement (photo, référence, fournisseur, lien, prix, catégorie), bouton Commander (ouvre le lien du produit) et Copier la référence, recherche, filtres, tris, historique de commande par article (montant = quantité × prix) et historique global. Collection Firestore `materiel` (voir `firestore.rules` : tout compte actif lit et modifie, l'administrateur supprime un article).
 - Installation possible comme application web sur téléphone (PWA).
 
 ## Architecture

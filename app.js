@@ -249,6 +249,8 @@ const titles = {
   "rendement-list":["Alertes rendement","Suivi partagé entre les contremaîtres"],
   "rendement-history":["Historique rendement","Traçabilité de toutes les actions"],
   "rendement-stats":["Statistiques rendement","Analyser les rendements par CDT"],
+  materiel:["Matériel","Pièces commandées, liens de commande et historique des achats"],
+  carte:["Carte réseau","Réseau Enedis autour de vous, d'une adresse ou de coordonnées GPS"],
   settings:["Réglages","Notifications, et pour l'administrateur : comptes, équipes, contremaîtres, prestations et motifs"]
 };
 
@@ -267,6 +269,40 @@ function switchView(name){
   if(name==="new") hydrateFormOptions();
   if(name==="rendement-new"){ hydrateRendementFormOptions(); renderRendementTaskFieldsInputs(); }
   if(name!=="rendement-list") document.getElementById("rendementBackToStats").hidden=true;
+  if(name==="carte") openCarte();
+  if(name==="materiel") openMateriel();
+}
+
+// Matériel : module isolé (dossier materiel/), chargé à la première ouverture ; données dans la collection Firestore « materiel ».
+let materielPage=null;
+async function openMateriel(){
+  if(materielPage) return;
+  const host=document.getElementById("view-materiel");
+  try{
+    const mod=await import("./materiel/js/pages/materiel.js");
+    materielPage=await mod.render();
+    host.replaceChildren(materielPage.node);
+  }catch(err){
+    materielPage=null;
+    host.textContent=`Matériel indisponible : ${err.message||err}`;
+    host.classList.add("empty-state");
+  }
+}
+
+// Carte réseau : module isolé (dossier carte/), chargé seulement à la première ouverture ; l'état de la carte est conservé en changeant de rubrique.
+let carteLoaded=false;
+async function openCarte(){
+  if(carteLoaded) return;
+  carteLoaded=true;
+  const host=document.getElementById("view-carte");
+  try{
+    const mod=await import("./carte/js/pages/carte.js");
+    host.replaceChildren((await mod.render()).node);
+  }catch(err){
+    carteLoaded=false;
+    host.textContent=`Carte réseau indisponible : ${err.message||err}`;
+    host.classList.add("empty-state");
+  }
 }
 document.getElementById("rendementBackToStats").addEventListener("click",()=>switchView("rendement-stats"));
 
