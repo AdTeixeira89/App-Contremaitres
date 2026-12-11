@@ -117,3 +117,9 @@ input:focus,select:focus,textarea:focus{
 .secondary:hover{border-color:#c7cfdb;background:#f8fafc}
 .topbar h1,.panel-header h2,.login-title{letter-spacing:-.01em}
 .stat-card,.panel{transition:box-shadow .15s ease,transform .15s ease}
+
+/* Menu mobile : bouton de fermeture, hauteur réelle de l'écran, menu compact */
+.sidebar-close{display:none}
+@supports(height:100dvh){.sidebar{height:100dvh}}
+@media(max-width:980px){.sidebar-close{display:block;position:absolute;top:10px;right:10px;border:0;background:#1e293b;color:white;border-radius:10px;width:36px;height:36px;font-size:18px}}
+@media(max-height:950px){.sidebar{padding:14px}.nav-group{gap:3px;padding:6px}.nav-item{padding:8px 10px}}
