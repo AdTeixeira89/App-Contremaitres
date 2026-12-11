@@ -257,6 +257,13 @@ const titles = {
 document.querySelectorAll("[data-view]").forEach(btn => btn.addEventListener("click",()=>switchView(btn.dataset.view)));
 document.querySelectorAll("[data-go]").forEach(btn => btn.addEventListener("click",()=>switchView(btn.dataset.go)));
 document.getElementById("mobileMenu").addEventListener("click",()=>document.querySelector(".sidebar").classList.toggle("open"));
+// Téléphone : le menu ouvert recouvre le bouton ☰ ; on le referme en touchant en dehors, par la croix ou avec Échap.
+document.getElementById("sidebarClose").addEventListener("click",()=>document.querySelector(".sidebar").classList.remove("open"));
+document.addEventListener("click",e=>{
+  const sb=document.querySelector(".sidebar");
+  if(sb.classList.contains("open") && !sb.contains(e.target) && !e.target.closest("#mobileMenu")) sb.classList.remove("open");
+});
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") document.querySelector(".sidebar").classList.remove("open"); });
 document.querySelectorAll("#view-settings .panel-header").forEach(h=>h.addEventListener("click",()=>h.closest(".panel").classList.toggle("collapsed")));
 
 function switchView(name){

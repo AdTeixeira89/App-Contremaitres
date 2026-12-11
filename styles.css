@@ -13,6 +13,11 @@ nav{display:grid;gap:14px}.nav-item{border:0;background:transparent;color:#cbd5e
 .nav-group{display:grid;gap:6px;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px}
 .nav-group.rejets{border-color:rgba(240,160,92,.35)}.nav-group.rejets .nav-section{color:#f0a05c}
 .nav-group.rendement{border-color:rgba(111,191,158,.35)}.nav-group.rendement .nav-section{color:#6fbf9e}
+.sidebar-close{display:none}
+/* Menu plus compact sur écran peu haut et hauteur réelle visible sur téléphone (100vh dépasse sous la barre du navigateur) : « Réglages » et « Se déconnecter » restent atteignables. */
+@media(max-height:950px){.sidebar{padding-top:16px;padding-bottom:16px}.brand{padding-bottom:14px}nav{gap:8px}.nav-item{padding:9px 12px}.nav-group{gap:3px;padding:6px}}
+@supports(height:100dvh){.sidebar{height:100dvh}}
+@media(max-width:980px){.sidebar-close{display:block;position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:10px;background:#1e293b;color:#cbd5e1;font-size:16px}.sidebar{overscroll-behavior:contain;padding-bottom:28px}}
 .nav-group.outils{border-color:rgba(167,139,250,.4)}.nav-group.outils .nav-section{color:#a78bfa}.nav-group.outils .nav-item:hover,.nav-group.outils .nav-item.active{background:rgba(167,139,250,.2)}
 .nav-item-dashboard{background:linear-gradient(90deg,rgba(37,99,235,.2),transparent);border:1px solid rgba(37,99,235,.45);display:flex;align-items:center;justify-content:space-between;gap:10px}
 .nav-item-dashboard:hover,.nav-item-dashboard.active{background:linear-gradient(90deg,rgba(37,99,235,.32),rgba(37,99,235,.06))}
