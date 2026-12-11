@@ -59,5 +59,19 @@ service cloud.firestore {
       allow read: if isActiveUser();
       allow write: if isAdmin();
     }
+
+    // Matériel : pièces commandées + historique de commande (dans la fiche). Lecture, création et modification :
+    // tout compte actif ; suppression d'un article : administrateur. Photo (JPEG réduit) stockée dans la fiche : bornée.
+    match /materiel/{itemId} {
+      allow read: if isActiveUser();
+      allow create, update: if isActiveUser()
+        && request.resource.data.keys().hasOnly(['name', 'reference', 'supplier', 'url', 'unitPrice', 'category', 'notes', 'photo', 'photoUrl', 'orders', 'createdAt', 'updatedAt', 'createdBy'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 300
+        && request.resource.data.category in ['electrique', 'mecanique', 'consommable', 'outil', 'autre']
+        && (request.resource.data.unitPrice == null || (request.resource.data.unitPrice is number && request.resource.data.unitPrice >= 0))
+        && (request.resource.data.photo == null || (request.resource.data.photo is string && request.resource.data.photo.size() < 400000))
+        && request.resource.data.orders is list && request.resource.data.orders.size() <= 500;
+      allow delete: if isAdmin();
+    }
   }
 }
