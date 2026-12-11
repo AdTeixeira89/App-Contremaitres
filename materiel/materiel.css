@@ -125,3 +125,5 @@
 }
 :is(#view-materiel, .mt-scope) .btn { text-decoration: none; }
 :is(#view-materiel, .mt-scope) .mt-body > .badge { align-self: flex-start; }
+/* le fond des fenêtres est lui-même .mt-scope : la règle générale « descendant de .mt-scope » ne l'atteint pas, d'où ce bloc */
+.overlay.mt-scope { position: fixed; inset: 0; background: rgba(23, 38, 60, .45); z-index: 100; display: flex; align-items: flex-start; justify-content: center; padding: 5vh 12px; overflow-y: auto; }
